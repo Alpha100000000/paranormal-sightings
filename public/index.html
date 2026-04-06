@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paranormal Archive</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero" id="home">
+    <nav class="navbar">
+      <h1 class="logo">🌙 Paranormal Archive</h1>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#upload">Upload</a></li>
+        <li><a href="#stories">Stories</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero-content">
+      <h2>Share Your Paranormal Experience</h2>
+      <p>
+        Seen something unexplained? Ghosts, strange lights, eerie sounds,
+        shadow figures, missing time, or something you still can’t explain?
+        Post your sighting and explore the unknown.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#upload" class="hero-btn">Upload Your Story</a>
+        <a href="#stories" class="hero-btn secondary-btn">Browse Stories</a>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="upload" class="upload-section">
+      <h2>Upload Your Sighting</h2>
+
+      <form id="sighting-form" class="sighting-form">
+        <input type="hidden" id="edit-id" />
+
+        <input
+          type="text"
+          id="title"
+          placeholder="Title of your experience"
+          required
+        />
+
+        <input
+          type="text"
+          id="location"
+          placeholder="Location of the sighting"
+          required
+        />
+
+        <select id="category" required>
+          <option value="">Select category</option>
+          <option value="Ghost">Ghost</option>
+          <option value="UFO">UFO</option>
+          <option value="Creature">Creature</option>
+          <option value="Haunting">Haunting</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <textarea
+          id="description"
+          rows="6"
+          placeholder="Describe what happened..."
+          required
+        ></textarea>
+
+        <label for="imageUpload" class="file-label">Upload an image (optional)</label>
+        <input type="file" id="imageUpload" accept="image/*" />
+
+        <div class="form-buttons">
+          <button type="submit" class="submit-btn" id="submit-btn">Submit Story</button>
+          <button type="button" class="cancel-btn hidden" id="cancel-edit-btn">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="stories" class="stories-section">
+      <h2>Submitted Stories</h2>
+
+      <div class="controls-bar">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search by title or location..."
+        />
+
+        <select id="filter-category">
+          <option value="All">All Stories</option>
+          <option value="Ghost">Ghost</option>
+          <option value="UFO">UFO</option>
+          <option value="Creature">Creature</option>
+          <option value="Haunting">Haunting</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div id="stories-container" class="stories-container">
+        <p class="empty-message">No sightings uploaded yet...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Paranormal Archive | Explore the Unknown</p>
+  </footer>
+
+  <div id="story-modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close-btn">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
